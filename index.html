@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimia Kampus - Struktur Atom Bohr Kelas 11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .orbit { animation: spin 20s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans min-h-screen">
+
+    <nav class="bg-gray-800 p-4 border-b border-purple-500/30 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <span class="text-xl font-bold text-purple-400"><i class="fa-solid fa-atom mr-2"></i>KIMIA 11: BOHR MAPS</span>
+            <div id="auth-status" class="text-sm bg-gray-700 px-4 py-2 rounded-full border border-gray-600">
+                <i class="fa-solid fa-user-circle mr-1"></i> Belum Login
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-4 grid grid-cols-1 lg:grid-cols-4 gap-6">
+        
+        <div class="space-y-6 lg:col-span-1">
+            <div class="bg-gray-800 p-5 rounded-xl border border-gray-700 shadow-xl">
+                <h3 class="text-lg font-bold mb-3 text-purple-400"><i class="fa-solid fa-id-card mr-2"></i>Registrasi Siswa (Max: 1000)</h3>
+                <div class="space-y-3">
+                    <input type="text" id="username" placeholder="Masukkan Nama/NISN..." class="w-full p-2 rounded bg-gray-700 text-white border border-gray-600 focus:outline-none focus:border-purple-500">
+                    <button onclick="loginUser()" class="w-full bg-purple-600 hover:bg-purple-700 py-2 rounded font-semibold transition">Masuk Kelas</button>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-5 rounded-xl border border-gray-700 shadow-xl">
+                <h3 class="text-lg font-bold mb-3 text-yellow-400"><i class="fa-solid fa-trophy mr-2"></i>Leaderboard Top 5</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-gray-700 text-gray-400">
+                                <th class="pb-2">Nama</th>
+                                <th class="pb-2 text-right">Skor Poin</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-3 space-y-6">
+            
+            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-xl">
+                <h2 class="text-xl font-bold mb-4 text-center text-emerald-400"><i class="fa-solid fa-map-marked-alt mr-2"></i>PETA PETUALANGAN STRUKTUR ATOM</h2>
+                <div class="flex flex-wrap justify-center gap-4 py-4 bg-gray-950 rounded-lg p-2">
+                    <button onclick="loadStep(1)" class="bg-purple-600 hover:bg-purple-500 px-4 py-3 rounded-lg font-bold flex flex-col items-center min-w-[100px]"><span class="text-xs">POST 1</span><i class="fa-solid fa-bullseye my-1"></i><span class="text-[10px]">Inti Atom</span></button>
+                    <div class="self-center text-gray-600 font-bold">➔</div>
+                    <button onclick="loadStep(2)" class="bg-gray-700 hover:bg-purple-500 px-4 py-3 rounded-lg font-bold flex flex-col items-center min-w-[100px]"><span class="text-xs">POST 2</span><i class="fa-solid fa-circle-notch my-1"></i><span class="text-[10px]">Kulit Atom</span></button>
+                    <div class="self-center text-gray-600 font-bold">➔</div>
+                    <button onclick="loadStep(3)" class="bg-gray-700 hover:bg-purple-500 px-4 py-3 rounded-lg font-bold flex flex-col items-center min-w-[100px]"><span class="text-xs">POST 3</span><i class="fa-solid fa-flask-vial my-1"></i><span class="text-[10px]">Konfigurasi</span></button>
+                    <div class="self-center text-gray-600 font-bold">➔</div>
+                    <button onclick="loadStep(4)" class="bg-gray-700 hover:bg-purple-500 px-4 py-3 rounded-lg font-bold flex flex-col items-center min-w-[100px]"><span class="text-xs">POST 4</span><i class="fa-solid fa-table-cells my-1"></i><span class="text-[10px]">Sistem Periodik</span></button>
+                </div>
+            </div>
+
+            <div id="content-area" class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-xl transition-all">
+                <h3 class="text-2xl font-bold mb-2 text-purple-300">Selamat Datang di Modul Interaktif Model Bohr!</h3>
+                <p class="text-gray-300 mb-4">Silahkan daftarkan nama Anda terlebih dahulu di menu sebelah kiri, kemudian klik <b>POST 1</b> di peta petualangan di atas untuk memulai penjelajahan kimia atom Anda.</p>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h3 class="text-xl font-bold mb-2 text-cyan-400"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Simulator Atom Bohr</h3>
+                    <p class="text-sm text-gray-400 mb-4">Masukkan Jumlah Nomor Atom (Z) unsur (Maksimal 20 untuk efektivitas model kulit Bohr) untuk melihat susunan elektronnya secara visual.</p>
+                    <div class="flex gap-2 mb-4">
+                        <input type="number" id="input-z" min="1" max="20" value="11" class="p-2 w-24 rounded bg-gray-700 border border-gray-600 text-center">
+                        <button onclick="simulateBohr()" class="bg-cyan-600 hover:bg-cyan-700 px-4 py-2 rounded font-bold">Simulasikan unsur</button>
+                    </div>
+                    <div id="bohr-text-output" class="text-sm bg-gray-900 p-3 rounded border border-gray-700 text-gray-300 space-y-1">
+                        <b>Susunan Elektron Natrium (Z=11):</b><br>Kulit K: 2, Kulit L: 8, Kulit M: 1<br>Elektron Valensi: 1
+                    </div>
+                </div>
+                <div class="flex justify-center items-center bg-gray-950 rounded-xl p-4 min-h-[250px]">
+                    <div id="atom-visualizer" class="relative w-48 h-48 flex justify-center items-center">
+                        <div class="w-8 h-8 bg-red-600 rounded-full z-10 flex justify-center items-center font-bold text-xs shadow-lg shadow-red-500/50">+N</div>
+                        <div class="absolute w-24 h-24 border border-dashed border-cyan-500/40 rounded-full orbit flex justify-around p-1"><div class="w-2 h-2 bg-yellow-400 rounded-full"></div><div class="w-2 h-2 bg-yellow-400 rounded-full"></div></div>
+                        <div class="absolute w-36 h-36 border border-dashed border-cyan-500/30 rounded-full orbit flex justify-between p-2"><div class="w-2 h-2 bg-yellow-400 rounded-full"></div><div class="w-2 h-2 bg-yellow-400 rounded-full"></div><div class="w-2 h-2 bg-yellow-400 rounded-full"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 shadow-xl">
+                <h3 class="text-lg font-bold mb-3 text-purple-400"><i class="fa-solid fa-comments mr-2"></i>Ruang Refleksi & Diskusi Kimia</h3>
+                <div class="space-y-4">
+                    <textarea id="discussion-input" rows="3" placeholder="Tuliskan refleksi belajar Anda atau pertanyaan seputar konfigurasi elektron Bohr di sini..." class="w-full p-3 rounded bg-gray-700 text-white border border-gray-600 focus:outline-none focus:border-purple-500 text-sm"></textarea>
+                    <button onclick="submitComment()" class="bg-emerald-600 hover:bg-emerald-700 px-5 py-2 rounded font-semibold transition text-sm float-right">Kirim Refleksi</button>
+                    <div class="clear-both pt-2">
+                        <div id="comments-container" class="space-y-2 max-h-48 overflow-y-auto pr-2">
+                            <div class="bg-gray-900 p-3 rounded text-xs border border-gray-800">
+                                <span class="font-bold text-purple-400">Budi Setiawan (Siswa):</span> Saya masih bingung mengapa kulit M pada unsur K (Z=19) diisi 8 elektron dulu, bukan langsung 9 elektron.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let localAccounts = [
+            { name: "Andi Saputra", score: 90 },
+            { name: "Siti Rahma", score: 85 },
+            { name: "Eko Wijaya", score: 70 }
+        ];
+
+        // Memuat Leaderboard Pertama Kali
+        function renderLeaderboard() {
+            const body = document.getElementById('leaderboard-body');
+            body.innerHTML = '';
+            // Urutkan berdasarkan skor tertinggi
+            const sorted = [...localAccounts].sort((a,b) => b.score - a.score);
+            sorted.slice(0, 5).forEach(user => {
+                body.innerHTML += `
+                    <tr class="border-b border-gray-700/50 text-gray-300">
+                        <td class="py-2">${user.name}</td>
+                        <td class="py-2 text-right font-semibold text-yellow-400">${user.score}</td>
+                    </tr>
+                `;
+            });
+        }
+        renderLeaderboard();
+
+        // Login Akun Siswa
+        function loginUser() {
+            const nameInput = document.getElementById('username').value.trim();
+            if(!nameInput) return alert("Silakan isi nama terlebih dahulu!");
+            
+            currentUser = nameInput;
+            document.getElementById('auth-status').innerHTML = `<i class="fa-solid fa-circle-user text-emerald-400 mr-1"></i> ${currentUser}`;
+            
+            // Tambah ke data lokal jika belum ada
+            if(!localAccounts.some(u => u.name === currentUser)) {
+                localAccounts.push({ name: currentUser, score: 0 });
+            }
+            renderLeaderboard();
+            alert(`Selamat datang ${currentUser}, silakan kerjakan Peta Petualangan!`);
+        }
+
+        // Konten Langkah Game Map
+        const stepsData = {
+            1: {
+                title: "POST 1: Penjelajahan Inti Atom",
+                desc: "Menurut Niels Bohr, atom terdiri dari <b>Inti Atom</b> yang bermuatan positif (mengandung proton dan neutron) yang dikelilingi oleh elektron bermuatan negatif pada lintasan tertentu.",
+                quiz: "Jika nomor atom (Z) Carbon adalah 6, berapakah jumlah proton di dalam intinya?",
+                options: ["4", "6", "12"],
+                ans: 1,
+                points: 20
+            },
+            2: {
+                title: "POST 2: Lintasan & Kulit Atom (Bohr)",
+                desc: "Elektron mengelilingi inti pada lintasan stasioner yang disebut <b>Kulit Atom</b> (K, L, M, N...). Jumlah elektron maksimum tiap kulit memenuhi rumus <b>2n²</b>. Kulit K (n=1) maks 2, Kulit L (n=2) maks 8, Kulit M (n=3) maks 18.",
+                quiz: "Berapakah jumlah maksimal elektron yang dapat menempati kulit L (n=2)?",
+                options: ["2 elektron", "8 elektron", "18 elektron"],
+                ans: 1,
+                points: 25
+            },
+            3: {
+                title: "POST 3: Aturan Konfigurasi Elektron",
+                desc: "Pengisian elektron dimulai dari kulit terdalam (K) ke kulit terluar. Elektron pada kulit terluar disebut <b>Elektron Valensi</b>, dan jumlah maksimal elektron valensi adalah 8.",
+                quiz: "Bagaimanakah konfigurasi elektron untuk unsur Fosfor dengan nomor atom Z=15?",
+                options: ["2, 8, 5", "2, 10, 3", "2, 8, 4, 1"],
+                ans: 0,
+                points: 25
+            },
+            4: {
+                title: "POST 4: Hubungan dengan Sistem Periodik",
+                desc: "<b>Hubungan Penting:</b><br>1. Jumlah kulit atom yang terisi elektron menentukan nomor <b>Periode</b>.<br>2. Jumlah elektron valensi menentukan nomor <b>Golongan Utama (A)</b>.",
+                quiz: "Unsur Kalium memiliki konfigurasi elektron 2, 8, 8, 1. Terletak pada Golongan dan Periode berapakah unsur tersebut?",
+                options: ["Golongan IV A, Periode 1", "Golongan I A, Periode 4", "Golongan VIII A, Periode 2"],
+                ans: 1,
+                points: 30
+            }
+        };
+
+        function loadStep(id) {
+            const step = stepsData[id];
+            const container = document.getElementById('content-area');
+            
+            let optionsHTML = '';
+            step.options.forEach((opt, idx) => {
+                optionsHTML += `
+                    <label class="flex items-center space-x-2 bg-gray-900 p-2 rounded cursor-pointer hover:bg-gray-700">
+                        <input type="radio" name="quiz-opt" value="${idx}" class="text-purple-600">
+                        <span>${opt}</span>
+                    </label>
+                `;
+            });
+
+            container.innerHTML = `
+                <h3 class="text-xl font-bold text-purple-400 mb-2">${step.title}</h3>
+                <p class="text-sm text-gray-300 mb-4 bg-gray-900/50 p-3 rounded border border-gray-700">${step.desc}</p>
+                <div class="bg-gray-700/40 p-4 rounded-lg border border-purple-500/20">
+                    <p class="font-semibold mb-2 text-yellow-300">Tantangan Kuis Poin:</p>
+                    <p class="text-sm mb-3">${step.quiz}</p>
+                    <div class="space-y-2 text-sm">${optionsHTML}</div>
+                    <button onclick="checkAnswer(${id})" class="mt-4 bg-emerald-600 hover:bg-emerald-700 px-4 py-1.5 rounded font-bold text-sm transition">Submit Jawaban</button>
+                </div>
+            `;
+        }
+
+        function checkAnswer(id) {
+            if(!currentUser) return alert("Silahkan login/registrasi nama terlebih dahulu di menu kiri!");
+            const selected = document.querySelector('input[name="quiz-opt"]:checked');
+            if(!selected) return alert("Pilih salah satu jawaban!");
+
+            const step = stepsData[id];
+            if(parseInt(selected.value) === step.ans) {
+                alert(`Jawaban Benar! Anda mendapatkan +${step.points} Poin.`);
+                let userObj = localAccounts.find(u => u.name === currentUser);
+                if(userObj) userObj.score += step.points;
+                renderLeaderboard();
+            } else {
+                alert("Jawaban kurang tepat, coba pelajari materinya kembali!");
+            }
+        }
+
+        // Simulasi Interaktif Canvas Lingkaran Bohr
+        function simulateBohr() {
+            let z = parseInt(document.getElementById('input-z').value);
+            if(isNaN(z) || z < 1 || z > 20) {
+                alert("Masukkan nomor atom antara 1 sampai 20");
+                return;
+            }
+
+            // Hitung distribusi elektron Bohr
+            let remaining = z;
+            let k = Math.min(remaining, 2); remaining -= k;
+            let l = Math.min(remaining, 8); remaining -= l;
+            let m = Math.min(remaining, 8); remaining -= m; // penyederhanaan batas kalsium
+            let n = Math.min(remaining, 2); remaining -= n;
+
+            let ev = n > 0 ? n : (m > 0 ? m : (l > 0 ? l : k));
+
+            const textOutput = document.getElementById('bohr-text-output');
+            textOutput.innerHTML = `
+                <b>Konfigurasi Bohr Nomor Atom Z=${z}:</b><br>
+                Kulit K: ${k} | Kulit L: ${l} ${m > 0 ? '| Kulit M: '+m : ''} ${n > 0 ? '| Kulit N: '+n : ''}<br>
+                <span class="text-cyan-400">Elektron Valensi: ${ev}</span>
+            `;
+
+            // Membuat visualisasi lingkaran
+            const visualizer = document.getElementById('atom-visualizer');
+            visualizer.innerHTML = `<div class="w-8 h-8 bg-red-600 rounded-full z-10 flex justify-center items-center font-bold text-xs shadow-lg shadow-red-500/50">Z=${z}</div>`;
+            
+            let size = 96;
+            let layers = [k, l, m, n];
+            layers.forEach((elecCount, index) => {
+                if(elecCount > 0) {
+                    size += 40;
+                    let orbit = document.createElement('div');
+                    orbit.className = `absolute border border-dashed border-cyan-500/30 rounded-full orbit flex justify-around p-1`;
+                    orbit.style.width = `${size}px`;
+                    orbit.style.height = `${size}px`;
+                    
+                    for(let i=0; i<elecCount; i++) {
+                        let dot = document.createElement('div');
+                        dot.className = "w-2 h-2 bg-yellow-400 rounded-full shadow shadow-yellow-300";
+                        orbit.appendChild(dot);
+                    }
+                    visualizer.appendChild(orbit);
+                }
+            });
+        }
+
+        // Submit komentar / refleksi diskusi
+        function submitComment() {
+            const txt = document.getElementById('discussion-input').value.trim();
+            if(!txt) return alert("Komentar refleksi tidak boleh kosong!");
+            const user = currentUser ? currentUser : "Siswa Anonim";
+
+            const container = document.getElementById('comments-container');
+            container.innerHTML += `
+                <div class="bg-gray-900 p-3 rounded text-xs border border-gray-800">
+                    <span class="font-bold text-emerald-400">${user}:</span> ${txt}
+                </div>
+            `;
+            document.getElementById('discussion-input').value = '';
+        }
+    </script>
+</body>
+</html>
